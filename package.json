@@ -1,0 +1,39 @@
+{
+  "name": "bundle-trackid-finder",
+  "version": "1.0.0",
+  "description": "Desktop app to find Apple App Store track IDs from bundle IDs.",
+  "author": "Emre",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.0.12",
+    "electron": "^37.2.0"
+  },
+  "build": {
+    "appId": "com.emre.bundletrackidfinder",
+    "productName": "Bundle Track ID Finder",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}

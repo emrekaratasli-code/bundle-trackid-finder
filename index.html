@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src https://itunes.apple.com;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bundle ID to Track ID</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Apple Lookup Desktop</p>
+        <h1>Bundle ID ile track ID bul.</h1>
+        <p class="subtitle">
+          Tekli aramada hizli sonuc al, toplu aramada ise Excel yukle veya bundle ID listesini
+          yapistirip toplu cikti olustur.
+        </p>
+      </section>
+
+      <section class="panel">
+        <nav class="tabs" aria-label="Lookup modes">
+          <button id="single-tab" type="button" class="tab-button is-active">Tekil Arama</button>
+          <button id="batch-tab" type="button" class="tab-button">Toplu Arama</button>
+        </nav>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <section id="single-panel" class="tab-panel is-active">
+          <section class="card primary-card">
+            <div class="card-copy">
+              <p class="section-label">Hizli Sorgu</p>
+              <h2>Tek bundle ID ile arama yap</h2>
+            </div>
+
+            <form id="lookup-form" class="lookup-form">
+              <label class="field">
+                <span>Bundle ID</span>
+                <input
+                  id="bundle-id"
+                  name="bundleId"
+                  type="text"
+                  placeholder="com.example.app"
+                  autocomplete="off"
+                  required
+                />
+              </label>
+
+              <button id="submit-button" type="submit">Sorgula</button>
+            </form>
+          </section>
+
+          <section id="result-card" class="card result-card hidden">
+            <div class="result-header">
+              <div>
+                <p class="result-label">Track ID</p>
+                <h2 id="track-id">-</h2>
+              </div>
+              <button id="copy-button" type="button" class="ghost-button">Kopyala</button>
+            </div>
+
+            <dl class="result-grid">
+              <div>
+                <dt>App Name</dt>
+                <dd id="app-name">-</dd>
+              </div>
+              <div>
+                <dt>Bundle ID</dt>
+                <dd id="bundle-output">-</dd>
+              </div>
+              <div>
+                <dt>Seller</dt>
+                <dd id="seller-name">-</dd>
+              </div>
+              <div>
+                <dt>Version</dt>
+                <dd id="version">-</dd>
+              </div>
+            </dl>
+
+            <button id="open-store-button" type="button" class="link-button">App Store Sayfasini Ac</button>
+          </section>
+        </section>
+
+        <section id="batch-panel" class="tab-panel">
+          <section class="card batch-input-card">
+            <div class="card-copy">
+              <p class="section-label">Toplu Arama</p>
+              <h2>Excel yukle veya listeyi yapistir</h2>
+              <p class="card-note">
+                Excel dosyasinda `bundleId` kolonunu kullanir. Istersen her satira bir bundle ID
+                olacak sekilde asagiya da yapistirabilirsin.
+              </p>
+            </div>
+
+            <div class="mini-actions">
+              <button id="pick-file-button" type="button" class="ghost-button">Excel Yukle</button>
+              <button id="run-batch-button" type="button" disabled>Toplu Arama Yap</button>
+              <button id="export-button" type="button" class="link-button" disabled>Excel Cikti Al</button>
+            </div>
+
+            <div id="file-meta" class="file-meta">Henuz Excel secilmedi veya liste yapistirilmadi.</div>
+
+            <label class="field">
+              <span>Bundle ID Listesi</span>
+              <textarea
+                id="bundle-paste"
+                rows="8"
+                placeholder="com.example.app&#10;com.example.secondapp&#10;com.example.thirdapp"
+              ></textarea>
+            </label>
+          </section>
+
+          <section class="card batch-results-card">
+            <div class="batch-header">
+              <div>
+                <p class="section-label">Sonuclar</p>
+                <h2>Toplu Sonuclar</h2>
+              </div>
+              <div id="batch-summary" class="batch-summary">Henuz tarama yapilmadi.</div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Satir</th>
+                    <th>Bundle ID</th>
+                    <th>Track ID</th>
+                    <th>App</th>
+                    <th>Durum</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body">
+                  <tr>
+                    <td colspan="5" class="empty-state">Toplu arama sekmesinden veri gir.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
