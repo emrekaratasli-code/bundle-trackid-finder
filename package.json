@@ -1,6 +1,6 @@
 {
   "name": "bundle-trackid-finder",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Desktop app to find Apple App Store track IDs from bundle IDs.",
   "author": "Emre",
   "main": "main.js",
